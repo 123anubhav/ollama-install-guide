@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Windows Guide: Ollama + DeepSeek Coder</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Complete Windows Guide: Ollama + DeepSeek Coder</h1>
+    </header>
+
+    <main>
+        <section id="step1">
+            <h2>Step 1: Install Ollama on Windows</h2>
+            <h3>Download and Install:</h3>
+            <ol>
+                <li><strong>Go to</strong>: <a href="https://ollama.com/download/OllamaSetup.exe" target="_blank">https://ollama.com/download/OllamaSetup.exe</a></li>
+                <li><strong>Click</strong> "Download" to get the installer</li>
+                <li><strong>Run</strong> the downloaded <code>OllamaSetup.exe</code> file</li>
+                <li><strong>Click</strong> "Yes" when Windows asks for permission</li>
+                <li><strong>Follow the installer</strong>:
+                    <ul>
+                        <li>Click "Next"</li>
+                        <li>Accept the license agreement</li>
+                        <li>Click "Next"</li>
+                        <li>Click "Install"</li>
+                        <li>Wait for installation to complete</li>
+                        <li>Click "Finish"</li>
+                    </ul>
+                </li>
+            </ol>
+            <h3>Verify Installation:</h3>
+            <ol>
+                <li><strong>Press</strong> <code>Windows Key + R</code></li>
+                <li><strong>Type</strong> <code>cmd</code> and press Enter</li>
+                <li><strong>In Command Prompt, type</strong>:
+                    <pre><code class="language-cmd">ollama --version</code></pre>
+                </li>
+                <li><strong>You should see</strong> version information (if you get an error, restart your computer)</li>
+            </ol>
+        </section>
+
+        <section id="step2">
+            <h2>Step 2: Download DeepSeek Coder Model</h2>
+            <h3>Open Command Prompt:</h3>
+            <ol>
+                <li><strong>Press</strong> <code>Windows Key</code></li>
+                <li><strong>Type</strong> <code>cmd</code></li>
+                <li><strong>Press</strong> Enter</li>
+            </ol>
+            <h3>Download the Model:</h3>
+            <pre><code class="language-cmd">ollama run deepseek-coder:6.7b-base-q4_K_M</code></pre>
+            <h3>What Happens:</h3>
+            <ul>
+                <li>The first time this runs, it will <strong>automatically download</strong> the model (~3.8GB)</li>
+                <li>This may take <strong>5-15 minutes</strong> depending on your internet speed</li>
+                <li>You'll see progress like: <code>pulling manifest</code>, <code>pulling 5c0a...fcf: 10%</code></li>
+            </ul>
+            <h3>When Download Completes:</h3>
+            <ul>
+                <li>You'll see a prompt: <code>>>></code></li>
+                <li>This means the model is ready!</li>
+            </ul>
+            <h3>Test It:</h3>
+            <pre><code class="language-cmd">>>> Write a simple Python function to add two numbers</code></pre>
+            <ul>
+                <li>Press <strong>Enter twice</strong> to submit</li>
+                <li>Wait for response (30 seconds to 2 minutes)</li>
+                <li>Press <strong>Ctrl+C</strong> when done to exit</li>
+            </ul>
+        </section>
+
+        <section id="step3">
+            <h2>Step 3: Integration with VS Code (Recommended)</h2>
+            <h3>Install VS Code:</h3>
+            <ol>
+                <li><strong>Go to</strong>: <a href="https://code.visualstudio.com/" target="_blank">https://code.visualstudio.com/</a></li>
+                <li><strong>Click</strong> "Download for Windows"</li>
+                <li><strong>Run</strong> the downloaded installer</li>
+                <li><strong>Follow installation</strong> (accept defaults)</li>
+            </ol>
+            <h3>Install Continue Extension:</h3>
+            <ol>
+                <li><strong>Open</strong> VS Code</li>
+                <li><strong>Press</strong> <code>Ctrl+Shift+X</code> (opens Extensions)</li>
+                <li><strong>Type</strong> <code>Continue</code> in search box</li>
+                <li><strong>Click</strong> "Continue - AI Coding Assistant"</li>
+                <li><strong>Click</strong> "Install"</li>
+                <li><strong>Wait</strong> for installation to complete</li>
+            </ol>
+            <h3>Configure Continue:</h3>
+            <ol>
+                <li><strong>Press</strong> <code>Ctrl+Shift+P</code> (Command Palette)</li>
+                <li><strong>Type</strong> <code>Continue: Open Settings</code></li>
+                <li><strong>Press</strong> Enter</li>
+                <li><strong>Replace</strong> the content with:
+                    <pre><code class="language-json">{
+  "models": [
+    {
+      "model": "deepseek-coder",
+      "apiBase": "http://localhost:11434/v1",
+      "provider": "ollama"
+    }
+  ]
+}</code></pre>
+                </li>
+                <li><strong>Save</strong> the file (<code>Ctrl+S</code>)</li>
+                <li><strong>Close</strong> the settings tab</li>
+            </ol>
+        </section>
+
+        <section id="step4">
+            <h2>Step 4: Using Continue in VS Code</h2>
+            <h3>Basic Usage:</h3>
+            <ol>
+                <li><strong>Open</strong> any file in VS Code</li>
+                <li><strong>Press</strong> <code>Ctrl+Shift+I</code> - This generates code in your current file</li>
+                <li><strong>Press</strong> <code>Ctrl+Shift+L</code> - This edits selected code</li>
+                <li><strong>Press</strong> <code>Ctrl+Shift+P</code> then type <code>Continue: Open Chat</code> - Opens chat sidebar</li>
+            </ol>
+            <h3>Example Workflow:</h3>
+            <ol>
+                <li><strong>Create</strong> a new file: <code>Ctrl+N</code></li>
+                <li><strong>Save</strong> as <code>test.py</code>: <code>Ctrl+S</code></li>
+                <li><strong>Type</strong> in the file: <code># Create a function to calculate factorial</code></li>
+                <li><strong>Press</strong> <code>Ctrl+Shift+I</code></li>
+                <li><strong>Watch</strong> as Continue generates the code!</li>
+            </ol>
+        </section>
+
+        <section id="step5">
+            <h2>Step 5: Command Line Usage (Detailed)</h2>
+            <h3>Opening Command Prompt:</h3>
+            <ol>
+                <li><strong>Press</strong> <code>Windows Key</code></li>
+                <li><strong>Type</strong> <code>cmd</code></li>
+                <li><strong>Press</strong> Enter</li>
+            </ol>
+            <h3>Running the Model:</h3>
+            <pre><code class="language-cmd">ollama run deepseek-coder</code></pre>
+            <h3>Example Commands:</h3>
+            <pre><code class="language-cmd">>>> Write a JavaScript function to validate email</code></pre>
+            <p>(Press <strong>Enter twice</strong> to submit)</p>
+            <pre><code class="language-cmd">>>> Explain this code:
+function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n-1) + fibonacci(n-2);
+}</code></pre>
+            <h3>Exiting:</h3>
+            <ul>
+                <li><strong>Press</strong> <code>Ctrl+C</code> twice to exit the interactive session</li>
+            </ul>
+        </section>
+
+        <section id="step6">
+            <h2>Step 6: Managing Models</h2>
+            <h3>Check Installed Models:</h3>
+            <pre><code class="language-cmd">ollama list</code></pre>
+            <h3>Remove a Model (to save space):</h3>
+            <pre><code class="language-cmd">ollama rm deepseek-coder:6.7b-base-q4_K_M</code></pre>
+            <h3>Stop Running Models:</h3>
+            <pre><code class="language-cmd">ollama ps
+ollama stop deepseek-coder</code></pre>
+        </section>
+
+        <section id="step7">
+            <h2>Step 7: Troubleshooting Windows Issues</h2>
+            <h3>If Ollama Isn't Working:</h3>
+            <ol>
+                <li><strong>Restart your computer</strong></li>
+                <li><strong>Check if Ollama service is running</strong>:
+                    <ul>
+                        <li>Press <code>Ctrl+Shift+Esc</code> (Task Manager)</li>
+                        <li>Look for "ollama" in Processes</li>
+                    </ul>
+                </li>
+            </ol>
+            <h3>If Download Fails:</h3>
+            <pre><code class="language-cmd">ollama pull deepseek-coder:6.7b-base-q4_K_M</code></pre>
+            <h3>If VS Code Integration Doesn't Work:</h3>
+            <ol>
+                <li><strong>Make sure Ollama is running</strong></li>
+                <li><strong>Restart VS Code</strong></li>
+                <li><strong>Check that Continue extension is installed</strong></li>
+            </ol>
+            <h3>Memory Issues (if computer is slow):</h3>
+            <ol>
+                <li><strong>Use smaller model</strong>:
+                    <pre><code class="language-cmd">ollama run deepseek-coder:1.3b-base-q4_K_M</code></pre>
+                </li>
+                <li><strong>Close other applications</strong></li>
+                <li><strong>Restart your computer</strong></li>
+            </ol>
+        </section>
+
+        <section id="step8">
+            <h2>Step 8: First Project Example</h2>
+            <h3>Create Your First AI-Assisted Project:</h3>
+            <ol>
+                <li><strong>Open</strong> VS Code</li>
+                <li><strong>Create</strong> new folder: <code>MyFirstAIProject</code></li>
+                <li><strong>Create</strong> new file: <code>calculator.py</code></li>
+                <li><strong>Type</strong> this comment:
+                    <pre><code class="language-python"># Create a calculator class with add, subtract, multiply, divide methods</code></pre>
+                </li>
+                <li><strong>Press</strong> <code>Ctrl+Shift+I</code></li>
+                <li><strong>Watch</strong> as AI generates the complete calculator!</li>
+            </ol>
+        </section>
+
+        <section id="quickref">
+            <h2>Quick Reference Commands:</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Start model</td>
+                        <td><code>ollama run deepseek-coder</code></td>
+                    </tr>
+                    <tr>
+                        <td>Check models</td>
+                        <td><code>ollama list</code></td>
+                    </tr>
+                    <tr>
+                        <td>Stop model</td>
+                        <td><code>ollama stop deepseek-coder</code></td>
+                    </tr>
+                    <tr>
+                        <td>Remove model</td>
+                        <td><code>ollama rm deepseek-coder</code></td>
+                    </tr>
+                    <tr>
+                        <td>Check version</td>
+                        <td><code>ollama --version</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="requirements">
+            <h2>System Requirements Check:</h2>
+            <ul>
+                <li><strong>RAM</strong>: 8GB minimum (16GB recommended)</li>
+                <li><strong>Disk Space</strong>: 4GB free space</li>
+                <li><strong>OS</strong>: Windows 10 or later</li>
+                <li><strong>Internet</strong>: Required for first download only</li>
+            </ul>
+        </section>
+
+        <section id="success">
+            <h2>Success Indicators:</h2>
+            <ul>
+                <li class="success-indicator">✅ You can run <code>ollama --version</code> in Command Prompt</li>
+                <li class="success-indicator">✅ <code>ollama run deepseek-coder</code> downloads successfully</li>
+                <li class="success-indicator">✅ Continue extension appears in VS Code</li>
+                <li class="success-indicator">✅ You can generate code using <code>Ctrl+Shift+I</code></li>
+            </ul>
+            <p><strong>Need help?</strong> If any step doesn't work, restart your computer and try again. Windows sometimes needs a restart after installing new software.</p>
+            <p>Would you like me to walk you through any specific part in more detail?</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Guide for setting up Ollama and DeepSeek Coder on Windows.</p>
+        <div class="creator-info">
+            Created with <span class="heart">♥</span> by Anubhav
+        </div>
+    </footer>
+
+    <button class="scroll-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h6v8h4v-8h6z"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
